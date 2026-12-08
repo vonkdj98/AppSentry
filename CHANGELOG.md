@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.2
+
+- **No more "Dll was not found" after AppSentry has run for a while**: the single-file exe unpacks its native
+  libraries to `%TEMP%\.net\AppSentry`, and Windows' temp cleanup deleted the ones not yet in use. WPF loads its pen
+  and touch library on the first device change (docking, a USB device, a monitor waking), found it gone, and showed
+  the error every time. The tray app now loads every unpacked library at start, which keeps them from being deleted.
+
 ## 2.2.1
 
 - **No more "Cannot access a disposed object. Object name: 'Icon'" every 30 seconds**: 2.1.8's tray icon rebuild

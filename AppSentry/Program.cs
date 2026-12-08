@@ -81,6 +81,7 @@ internal static class Program
             return 0;
         }
         if (!demo && dataDir == null) StartupRegistration.RemoveLegacyEntry();
+        NativeLibraryPin.PinExtractedLibraries();
 
         IMonitorBackend backend = demo
             ? new DemoBackend(Has(args, "--synthetic"))
